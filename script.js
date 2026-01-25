@@ -8,12 +8,12 @@
         async function checkWeather(city){
             const response=await fetch(apiUrl + city + `&appid=${apikey}`);
 
-            if(response.status==404){
+            if(!response.ok){
                 document.querySelector(".error").style.display="block";
                 document.querySelector(".weather").style.display="none";
                 return;
             }
-            var data=await response.json();
+            const data=await response.json();
             
 
             document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
